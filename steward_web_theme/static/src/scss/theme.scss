@@ -1,0 +1,133 @@
+// Part of Steward ERP. See LICENSE file for full copyright and licensing details.
+// Tenant colours come from CSS variables set by the theme service (core/theme_service.js),
+// so each company can have its own colours without rebuilding the style sheets.
+
+:root {
+    --st-brand: #12355B;
+    --st-brand-rgb: 18, 53, 91;
+    --st-brand-dark: #0F2B4B;
+    --st-on-brand: #FFFFFF;
+    --st-primary: #0F8B8D;
+    --st-primary-rgb: 15, 139, 141;
+    --st-primary-dark: #0C7273;
+    --st-primary-light: #DBF0F0;
+    --st-on-primary: #FFFFFF;
+    --st-accent: #E0A72A;
+    --st-sidebar-large: 210px;
+    --st-sidebar-small: 58px;
+}
+
+// = Layout: top bar, apps sidebar and the work area
+// ----------------------------------------------------------------------------
+body.o_web_client {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    > * {
+        grid-column: 1 / -1;
+    }
+    > .o_navbar {
+        grid-row: 1;
+    }
+    > .st_sidebar {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    > .o_action_manager {
+        grid-column: 2;
+        grid-row: 2;
+        min-width: 0;
+    }
+}
+
+// = Top bar
+// ----------------------------------------------------------------------------
+.o_main_navbar {
+    --NavBar-entry-color: var(--st-on-brand);
+    --NavBar-entry-color--hover: var(--st-on-brand);
+    --NavBar-entry-backgroundColor: var(--st-brand);
+    --NavBar-entry-backgroundColor--hover: rgba(0, 0, 0, .12);
+    --NavBar-entry-backgroundColor--focus: rgba(0, 0, 0, .12);
+    --NavBar-entry-backgroundColor--active: rgba(0, 0, 0, .18);
+    background: var(--st-brand);
+    border-bottom: 0;
+
+    .st_home_toggle {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 1rem;
+        border: 0;
+        background: transparent;
+        color: var(--st-on-brand);
+        font-size: 1.15rem;
+        &:hover, &:focus-visible {
+            background: rgba(255, 255, 255, .12);
+        }
+    }
+    .o_menu_brand {
+        font-weight: 600;
+    }
+}
+
+// = Buttons, links and selected items in the tenant colour
+// ----------------------------------------------------------------------------
+.btn-primary {
+    --btn-color: var(--st-on-primary);
+    --btn-bg: var(--st-primary);
+    --btn-border-color: var(--st-primary);
+    --btn-hover-color: var(--st-on-primary);
+    --btn-hover-bg: var(--st-primary-dark);
+    --btn-hover-border-color: var(--st-primary-dark);
+    --btn-active-color: var(--st-on-primary);
+    --btn-active-bg: var(--st-primary-dark);
+    --btn-active-border-color: var(--st-primary-dark);
+    --btn-disabled-color: var(--st-on-primary);
+    --btn-disabled-bg: var(--st-primary);
+    --btn-disabled-border-color: var(--st-primary);
+}
+.btn-outline-primary {
+    --btn-color: var(--st-primary);
+    --btn-border-color: var(--st-primary);
+    --btn-hover-color: var(--st-on-primary);
+    --btn-hover-bg: var(--st-primary);
+    --btn-hover-border-color: var(--st-primary);
+    --btn-active-color: var(--st-on-primary);
+    --btn-active-bg: var(--st-primary-dark);
+    --btn-active-border-color: var(--st-primary-dark);
+}
+.btn-link {
+    --btn-color: var(--st-primary);
+    --btn-hover-color: var(--st-primary-dark);
+    --btn-active-color: var(--st-primary-dark);
+}
+.form-check-input:checked {
+    background-color: var(--st-primary);
+    border-color: var(--st-primary);
+}
+.form-check-input:focus,
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--st-primary);
+}
+.nav-tabs .nav-link.active {
+    border-top-color: var(--st-primary);
+}
+.o_searchview_facet .o_searchview_facet_label {
+    background-color: var(--st-primary) !important;
+    color: var(--st-on-primary) !important;
+}
+.dropdown-item.active,
+.dropdown-item:active {
+    background-color: var(--st-primary-light);
+    color: inherit;
+}
+.o_form_view .o_form_uri {
+    color: var(--st-primary-dark);
+}
+.text-primary {
+    --color: rgba(var(--st-primary-rgb), var(--text-opacity, 1));
+}
+.bg-primary {
+    --background-color: rgba(var(--st-primary-rgb), var(--bg-opacity, 1));
+}

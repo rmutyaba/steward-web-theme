@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Steward ERP. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="view_users_form_simple_modif" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.steward.theme</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='preferences_page']" position="after">
+                <page string="Screen" name="steward_theme_page">
+                    <group>
+                        <group name="steward_theme">
+                            <field name="theme_sidebar" readonly="0" widget="radio"/>
+                            <field name="theme_chatter" readonly="0" widget="radio"/>
+                            <field name="theme_dialog" readonly="0" widget="radio"/>
+                        </group>
+                        <div class="text-muted">
+                            <p><b>Apps Sidebar</b>: the strip of app icons on the left. Small shows icons only.</p>
+                            <p><b>Messages Position</b>: where messages and notes sit on a record.
+                                Automatic puts them beside the form on wide screens.</p>
+                            <p><b>Pop-up Size</b>: Full screen opens every pop-up window as large as the screen.
+                                You can still enlarge a single pop-up with its button.</p>
+                        </div>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_users_form" model="ir.ui.view">
+        <field name="name">res.users.form.steward.theme</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='other_preferences']" position="inside">
+                <field name="theme_sidebar"/>
+                <field name="theme_chatter"/>
+                <field name="theme_dialog"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

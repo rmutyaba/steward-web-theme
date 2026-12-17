@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part of Steward ERP. See LICENSE file for full copyright and licensing details. -->
+<templates xml:space="preserve">
+
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_control_panel_navigation')]" position="inside">
+            <div t-if="stCanGroupToggle" class="st_cp_groups btn-group d-print-none order-first">
+                <button type="button" class="btn btn-secondary st_expand_all" title="Expand all groups"
+                        aria-label="Expand all groups" t-on-click="stExpandAll">
+                    <i class="fa fa-plus-square-o"/>
+                </button>
+                <button type="button" class="btn btn-secondary st_collapse_all" title="Collapse all groups"
+                        aria-label="Collapse all groups" t-on-click="stCollapseAll">
+                    <i class="fa fa-minus-square-o"/>
+                </button>
+            </div>
+            <button t-if="stCanRefresh" type="button" class="btn btn-secondary st_refresh d-print-none order-first"
+                    t-att-title="stRefreshTitle" t-att-aria-label="stRefreshTitle" t-on-click="stRefresh">
+                <i class="fa fa-refresh"/>
+            </button>
+        </xpath>
+    </t>
+
+</templates>

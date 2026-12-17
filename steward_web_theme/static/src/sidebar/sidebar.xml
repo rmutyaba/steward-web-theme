@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part of Steward ERP. See LICENSE file for full copyright and licensing details. -->
+<templates xml:space="preserve">
+
+    <t t-name="steward_web_theme.AppsSidebar">
+        <nav t-if="visible" class="st_sidebar d-print-none" t-att-class="'st_sidebar_' + state.size"
+             aria-label="Apps">
+            <ul class="st_sidebar_apps list-unstyled m-0">
+                <li t-foreach="apps" t-as="app" t-key="app.id">
+                    <a t-att-href="app.href" class="st_sidebar_app" t-att-class="{ active: app.id === currentAppId }"
+                       t-att-title="app.label" t-att-data-menu-xmlid="app.xmlid"
+                       t-on-click.prevent="() => this.open(app)">
+                        <img t-if="app.webIconData" class="st_sidebar_icon" t-att-src="app.webIconData" alt=""/>
+                        <span t-else="" class="st_sidebar_icon st_app_icon_font"
+                              t-attf-style="background-color: {{app.webIcon.backgroundColor}}; color: {{app.webIcon.color}};">
+                            <i t-att-class="app.webIcon.iconClass"/>
+                        </span>
+                        <span class="st_sidebar_name" t-esc="app.label"/>
+                    </a>
+                </li>
+            </ul>
+            <div class="st_sidebar_footer">
+                <img t-if="company and state.size === 'large'" class="st_sidebar_logo"
+                     t-attf-src="/web/image/res.company/{{company.id}}/logo" alt="Company logo"/>
+                <button type="button" class="btn st_sidebar_toggle"
+                        t-att-title="state.size === 'large' ? 'Make the sidebar smaller' : 'Make the sidebar larger'"
+                        t-on-click="toggleSize">
+                    <i t-att-class="state.size === 'large' ? 'fa fa-angle-double-left' : 'fa fa-angle-double-right'"/>
+                </button>
+            </div>
+        </nav>
+    </t>
+
+</templates>

@@ -1,0 +1,94 @@
+// Part of Steward ERP. See LICENSE file for full copyright and licensing details.
+.st_sidebar {
+    display: flex;
+    flex-direction: column;
+    width: var(--st-sidebar-large);
+    overflow: hidden;
+    background: var(--st-brand-dark);
+    color: var(--st-on-brand);
+    transition: width .15s ease;
+
+    &.st_sidebar_small {
+        width: var(--st-sidebar-small);
+        .st_sidebar_name {
+            display: none;
+        }
+        .st_sidebar_app {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+    .st_sidebar_apps {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: .5rem 0;
+        scrollbar-width: thin;
+    }
+    .st_sidebar_app {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        padding: .42rem .85rem;
+        color: inherit;
+        text-decoration: none;
+        white-space: nowrap;
+        opacity: .88;
+        &:hover {
+            background: rgba(255, 255, 255, .1);
+            opacity: 1;
+        }
+        &.active {
+            background: rgba(255, 255, 255, .16);
+            opacity: 1;
+            font-weight: 600;
+            &::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 6px;
+                bottom: 6px;
+                width: 4px;
+                border-radius: 0 3px 3px 0;
+                background: var(--st-accent);
+            }
+        }
+    }
+    .st_sidebar_icon {
+        flex: 0 0 auto;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+    .st_sidebar_name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: .92rem;
+    }
+    .st_sidebar_footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .5rem;
+        padding: .5rem;
+        border-top: 1px solid rgba(255, 255, 255, .12);
+    }
+    .st_sidebar_logo {
+        max-width: 80%;
+        max-height: 48px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, .92);
+    }
+    .st_sidebar_toggle {
+        color: inherit;
+        opacity: .75;
+        &:hover {
+            opacity: 1;
+            background: rgba(255, 255, 255, .1);
+        }
+    }
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part of Steward ERP. See LICENSE file for full copyright and licensing details. -->
+<templates xml:space="preserve">
+
+    <!-- The apps button opens the full-screen home screen instead of a drop-down list. -->
+    <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_navbar_apps_menu')]" position="replace">
+            <div t-if="!isScopedApp" class="o_navbar_apps_menu st_navbar_apps">
+                <button type="button" class="st_home_toggle" data-hotkey="h" title="Home screen"
+                        aria-label="Home screen" t-on-click="() => this.stewardTheme.toggleHomeMenu()">
+                    <i class="oi oi-apps"/>
+                </button>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

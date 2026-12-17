@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part of Steward ERP. See LICENSE file for full copyright and licensing details. -->
+<templates xml:space="preserve">
+
+    <!-- The size button sits in the header itself, so it also shows on dialogs that bring their own header. -->
+    <t t-name="steward_web_theme.DialogSize">
+        <button t-if="stCanEnlarge" type="button" tabindex="-1"
+                class="btn opacity-75 opacity-100-hover st_dialog_size"
+                t-att-title="stDialog.full ? 'Restore size' : 'Full screen'"
+                t-att-aria-label="stDialog.full ? 'Restore size' : 'Full screen'"
+                t-on-click="stToggleFull">
+            <i t-att-class="stDialog.full ? 'fa fa-window-restore' : 'fa fa-window-maximize'"/>
+        </button>
+    </t>
+
+    <t t-inherit="web.Dialog" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('modal-dialog')]" position="attributes">
+            <attribute name="t-att-class">{ st_dialog_full: stDialog.full and stCanEnlarge }</attribute>
+        </xpath>
+        <xpath expr="//header[hasclass('modal-header')]" position="inside">
+            <t t-call="steward_web_theme.DialogSize"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="web.ActionDialog" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('modal-dialog')]" position="attributes">
+            <attribute name="t-att-class">{ st_dialog_full: stDialog.full and stCanEnlarge }</attribute>
+        </xpath>
+        <xpath expr="//header[hasclass('modal-header')]" position="inside">
+            <t t-call="steward_web_theme.DialogSize"/>
+        </xpath>
+    </t>
+
+</templates>

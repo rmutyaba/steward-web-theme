@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Steward ERP. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.steward.theme</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='companies_setting_container']" position="after">
+                <block title="Theme" id="steward_theme_settings">
+                    <setting string="Colours" help="Colours of the current company. Users see them after reloading the page.">
+                        <div class="content-group mt-2">
+                            <div class="row mb-1">
+                                <label for="theme_brand_color" string="Brand" class="col-5 o_light_label"/>
+                                <field name="theme_brand_color" widget="color" class="col-auto"/>
+                            </div>
+                            <div class="row mb-1">
+                                <label for="theme_primary_color" string="Buttons and links" class="col-5 o_light_label"/>
+                                <field name="theme_primary_color" widget="color" class="col-auto"/>
+                            </div>
+                            <div class="row mb-1">
+                                <label for="theme_accent_color" string="Highlight" class="col-5 o_light_label"/>
+                                <field name="theme_accent_color" widget="color" class="col-auto"/>
+                            </div>
+                            <button name="action_theme_reset_colours" type="object" string="Reset to Steward colours"
+                                    class="btn-link ps-0" icon="fa-undo"/>
+                        </div>
+                    </setting>
+                    <setting string="Home screen picture" help="Shown behind the app icons on the home screen.">
+                        <field name="theme_home_background" widget="image" class="w-50 mt-2" options="{'size': [0, 120]}"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

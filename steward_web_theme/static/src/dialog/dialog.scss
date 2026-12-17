@@ -1,0 +1,25 @@
+// Part of Steward ERP. See LICENSE file for full copyright and licensing details.
+.modal-dialog.st_dialog_full {
+    max-width: calc(100vw - 2rem);
+    width: calc(100vw - 2rem);
+    height: calc(100vh - 2rem);
+    margin: 1rem auto;
+    .modal-content {
+        height: 100%;
+    }
+    .modal-body {
+        flex: 1 1 auto;
+        overflow: auto;
+    }
+}
+.modal-header .st_dialog_size {
+    padding: .25rem .5rem;
+}
+.modal-header {
+    .st_dialog_size {
+        order: 1;
+    }
+    .btn-close {
+        order: 2;
+    }
+}
