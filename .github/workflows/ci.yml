@@ -38,7 +38,7 @@ jobs:
       - name: Install system packages
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libldap2-dev libsasl2-dev libpq-dev
       - name: Install Python dependencies
-        run: pip install -r "$RUNNER_TEMP/odoo/requirements.txt"
+        run: pip install -r "$RUNNER_TEMP/odoo/requirements.txt" websocket-client
       - name: Install and test the theme
         run: |
           python "$RUNNER_TEMP/odoo/odoo-bin" \
@@ -47,3 +47,5 @@ jobs:
             -i steward_web_theme --test-tags=/steward_web_theme --stop-after-init --log-level=test \
             2>&1 | tee odoo.log
           if grep -E "(ERROR|CRITICAL) ci " odoo.log; then exit 1; fi
+          # The browser tour must really run: a missing Chrome or websocket-client only skips it.
+          if grep -E "INFO ci .*: skipped " odoo.log; then echo "A test was skipped"; exit 1; fi
