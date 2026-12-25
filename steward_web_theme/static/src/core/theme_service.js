@@ -9,9 +9,9 @@ import {
     reorderApps,
 } from "@web/webclient/menus/menu_helpers";
 
-export const DEFAULT_COLOURS = { brand: "#1B3F8F", primary: "#1E4FA6", accent: "#3FA9E0" };
+export const DEFAULT_COLOURS = { brand: "#282B90", primary: "#156EC4", accent: "#00A8E1" };
 
-/** "#1B3F8F" -> [27, 63, 143]; anything unreadable gives null. */
+/** "#282B90" -> [40, 43, 144]; anything unreadable gives null. */
 export function hexToRgb(hex) {
     const match = /^#?([0-9a-f]{6})$/i.exec(hex || "");
     if (!match) {

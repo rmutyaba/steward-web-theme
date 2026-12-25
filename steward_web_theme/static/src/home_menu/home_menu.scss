@@ -5,7 +5,7 @@
     z-index: $zindex-modal - 10;
     overflow-y: auto;
     color: var(--st-on-brand);
-    background: linear-gradient(135deg, var(--st-brand) 0%, var(--st-brand-dark) 55%, var(--st-primary-dark) 140%);
+    background: linear-gradient(135deg, var(--st-brand) 0%, var(--st-primary) 100%);
     background-size: cover;
     background-position: center;
     animation: st-home-in .18s ease-out;
