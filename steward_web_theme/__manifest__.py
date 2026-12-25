@@ -1,7 +1,7 @@
 # Part of Steward ERP. See LICENSE file for full copyright and licensing details.
 {
     "name": "Steward Theme",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "summary": "Steward back-end theme: app home screen, apps sidebar, tenant colours and work-area preferences",
     "description": """
 The Steward back-end theme, shared by Steward ERP and Steward People.
