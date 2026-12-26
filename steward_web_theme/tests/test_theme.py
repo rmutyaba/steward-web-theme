@@ -10,7 +10,7 @@ from odoo.tests import HttpCase, TransactionCase, new_test_user, tagged
 
 def _png():
     buffer = io.BytesIO()
-    Image.new("RGB", (32, 20), (18, 53, 91)).save(buffer, format="PNG")
+    Image.new("RGB", (32, 20), (40, 43, 144)).save(buffer, format="PNG")
     return base64.b64encode(buffer.getvalue())
 
 
@@ -27,11 +27,11 @@ class TestThemeSettings(TransactionCase):
         company = self.env["res.company"].create({"name": "Second Campus Ltd"})
         self.assertEqual(
             (company.theme_brand_color, company.theme_primary_color, company.theme_accent_color),
-            ("#12355B", "#0F8B8D", "#E0A72A"),
+            ("#282B90", "#156EC4", "#00A8E1"),
         )
 
     def test_colours_must_be_hex(self):
-        for bad in ("red", "#12355", "12355B", "#12355BZ", "#GGGGGG"):
+        for bad in ("red", "#12355", "12355B", "#282B90Z", "#GGGGGG"):
             with self.subTest(value=bad), self.assertRaises(ValidationError):
                 self.company.theme_primary_color = bad
                 self.company.flush_recordset()
@@ -41,14 +41,14 @@ class TestThemeSettings(TransactionCase):
     def test_empty_colour_falls_back_to_default(self):
         self.company.theme_accent_color = False
         info = self.company._theme_info()[self.company.id]
-        self.assertEqual(info["accent"], "#E0A72A")
+        self.assertEqual(info["accent"], "#00A8E1")
 
     def test_reset_colours(self):
         self.company.write({"theme_brand_color": "#6B1E2E", "theme_primary_color": "#B5651D"})
         action = self.company.action_theme_reset_colours()
         self.assertEqual(action["tag"], "reload")
-        self.assertEqual(self.company.theme_brand_color, "#12355B")
-        self.assertEqual(self.company.theme_primary_color, "#0F8B8D")
+        self.assertEqual(self.company.theme_brand_color, "#282B90")
+        self.assertEqual(self.company.theme_primary_color, "#156EC4")
 
     def test_settings_write_the_current_company(self):
         settings = self.env["res.config.settings"].create(

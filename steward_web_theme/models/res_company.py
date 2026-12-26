@@ -5,9 +5,9 @@ from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 # Steward palette: navy, teal and gold.
-DEFAULT_BRAND = "#12355B"
-DEFAULT_PRIMARY = "#0F8B8D"
-DEFAULT_ACCENT = "#E0A72A"
+DEFAULT_BRAND = "#282B90"
+DEFAULT_PRIMARY = "#156EC4"
+DEFAULT_ACCENT = "#00A8E1"
 COLOUR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 COLOUR_FIELDS = ("theme_brand_color", "theme_primary_color", "theme_accent_color")
 
@@ -44,7 +44,7 @@ class ResCompany(models.Model):
                 value = company[fname]
                 if value and not COLOUR_RE.match(value):
                     raise ValidationError(
-                        _("%(field)s must be a colour like #12355B.", field=self._fields[fname].string)
+                        _("%(field)s must be a colour like #282B90.", field=self._fields[fname].string)
                     )
 
     def _theme_info(self):
