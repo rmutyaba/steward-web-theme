@@ -6,6 +6,7 @@ from PIL import Image
 
 from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, TransactionCase, new_test_user, tagged
+from odoo.tools import config
 
 
 def _png():
@@ -111,5 +112,25 @@ class TestThemeSettings(TransactionCase):
 
 @tagged("post_install", "-at_install")
 class TestThemeTour(HttpCase):
+    @classmethod
+    def start_browser(cls):
+        super().start_browser()
+        # Odoo 16's test browser clears storage with the origin "127.0.0.1", which
+        # Chrome 158 and later reject ("not a valid URL") after the tour has run.
+        # Give that one call a proper origin; everything else is unchanged.
+        browser = cls.browser
+        if browser is None or getattr(browser, "_steward_origin_fix", False):
+            return
+        request = browser._websocket_request
+
+        def websocket_request(method, *, params=None, **kw):
+            origin = (params or {}).get("origin")
+            if method == "Storage.clearDataForOrigin" and origin and "://" not in origin:
+                params = dict(params, origin=f"http://{origin}:{config['http_port']}")
+            return request(method, params=params, **kw)
+
+        browser._websocket_request = websocket_request
+        browser._steward_origin_fix = True
+
     def test_theme_tour(self):
         self.start_tour("/web", "steward_web_theme_tour", login="admin")

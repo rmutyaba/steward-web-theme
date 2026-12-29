@@ -57,10 +57,8 @@ odoo-bin --addons-path=<odoo>/addons,. -d test -i steward_web_theme \
   --test-tags=/steward_web_theme --stop-after-init
 ```
 
-With Chrome 158 and later, Odoo 16's
-test runner reports an error *after* a passing tour, while clearing browser storage
-(`127.0.0.1 is not a valid URL`); the log line `Tour steward_web_theme_tour succeeded` is the result
-that counts.
+Odoo 16's test browser clears storage with an origin that Chrome 158 and later reject; the theme's
+tour test gives that one call a proper origin, so the run ends cleanly.
 
 The model tests and a browser tour (home screen, search, sidebar, refresh, expand and collapse,
 dialogs) run on every push and pull request. CI fails if the tour is skipped, so a missing Chrome or
