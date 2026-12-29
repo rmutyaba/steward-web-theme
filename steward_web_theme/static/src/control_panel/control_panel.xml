@@ -2,8 +2,8 @@
 <!-- Part of Steward ERP. See LICENSE file for full copyright and licensing details. -->
 <templates xml:space="preserve">
 
-    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
-        <xpath expr="//div[hasclass('o_control_panel_navigation')]" position="inside">
+    <t t-inherit="web.ControlPanel.Regular" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('o_cp_bottom_right')]" position="inside">
             <div t-if="stCanGroupToggle" class="st_cp_groups btn-group d-print-none order-first">
                 <button type="button" class="btn btn-secondary st_expand_all" title="Expand all groups"
                         aria-label="Expand all groups" t-on-click="stExpandAll">

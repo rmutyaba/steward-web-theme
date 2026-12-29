@@ -18,7 +18,7 @@ class ResCompany(models.Model):
     theme_brand_color = fields.Char(
         string="Brand Colour",
         default=DEFAULT_BRAND,
-        help="Top bar, apps sidebar and home screen.",
+        help="Top bar (shading into the button colour), apps sidebar and home screen.",
     )
     theme_primary_color = fields.Char(
         string="Button Colour",
@@ -28,7 +28,7 @@ class ResCompany(models.Model):
     theme_accent_color = fields.Char(
         string="Highlight Colour",
         default=DEFAULT_ACCENT,
-        help="Small highlights such as the current app in the sidebar.",
+        help="The line under the top bar and small highlights such as the current app in the sidebar.",
     )
     theme_home_background = fields.Image(
         string="Home Screen Picture",

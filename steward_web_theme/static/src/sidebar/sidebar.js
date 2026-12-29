@@ -1,7 +1,7 @@
+/** @odoo-module **/
 // Part of Steward ERP. See LICENSE file for full copyright and licensing details.
 import { Component, onWillUnmount, useState } from "@odoo/owl";
 import { useBus, useService } from "@web/core/utils/hooks";
-import { user } from "@web/core/user";
 
 /** Strip of app icons on the left of the screen; large (icon and name) or small (icon only). */
 export class StewardAppsSidebar extends Component {
@@ -13,7 +13,7 @@ export class StewardAppsSidebar extends Component {
         this.menu = useService("menu");
         this.ui = useState(useService("ui"));
         this.state = useState({ size: this.theme.settings.sidebar });
-        this.company = user.activeCompany;
+        this.company = useService("company").currentCompany;
         const render = () => this.render();
         this.env.bus.addEventListener("MENUS:APP-CHANGED", render);
         onWillUnmount(() => this.env.bus.removeEventListener("MENUS:APP-CHANGED", render));

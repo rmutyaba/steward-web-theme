@@ -1,16 +1,21 @@
+/** @odoo-module **/
 // Part of Steward ERP. See LICENSE file for full copyright and licensing details.
-import { registry } from "@web/core/registry";
+import tour from "web_tour.tour";
 
-registry.category("web_tour.tours").add("steward_web_theme_tour", {
-    steps: () => [
+// Check-only steps carry an empty run: Odoo 16 clicks a step's trigger otherwise.
+tour.register("steward_web_theme_tour", {
+    test: true,
+    url: "/web",
+}, [
         {
             content: "The bare address opens the home screen",
             trigger: ".st_home_menu .st_home_search input",
+            run: () => {},
         },
         {
             content: "Search a menu from the home screen",
             trigger: ".st_home_search input",
-            run: "edit Users",
+            run: "text Users",
         },
         {
             content: "Open the Users menu from the results",
@@ -20,9 +25,11 @@ registry.category("web_tour.tours").add("steward_web_theme_tour", {
         {
             content: "The home screen closes and the list opens",
             trigger: ".o_list_view:not(:has(.st_home_menu))",
+            run: () => {},
         },
         {
             trigger: "body:not(:has(.st_home_menu))",
+            run: () => {},
         },
         {
             content: "Reload the list with the refresh button",
@@ -31,15 +38,33 @@ registry.category("web_tour.tours").add("steward_web_theme_tour", {
         },
         {
             trigger: ".o_list_view .o_data_row",
+            run: () => {},
         },
         {
             content: "Group the list by company",
-            trigger: ".o_searchview_dropdown_toggler",
+            trigger: ".o_group_by_menu .dropdown-toggle",
             run: "click",
         },
         {
-            trigger: ".o_add_custom_group_menu",
-            run: "select company_id",
+            trigger: ".o_add_custom_group_menu .dropdown-toggle",
+            // Odoo 16 opens this sub-menu on hover.
+            run: function () {
+                document
+                    .querySelector(".o_add_custom_group_menu .dropdown-toggle")
+                    .dispatchEvent(new MouseEvent("mouseenter", { bubbles: true }));
+            },
+        },
+        {
+            trigger: ".o_add_custom_group_menu select",
+            run: function () {
+                const select = document.querySelector(".o_add_custom_group_menu select");
+                select.value = "company_id";
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+            },
+        },
+        {
+            trigger: ".o_add_custom_group_menu .btn-primary",
+            run: "click",
         },
         {
             content: "Groups start folded: expand them all",
@@ -48,6 +73,7 @@ registry.category("web_tour.tours").add("steward_web_theme_tour", {
         },
         {
             trigger: ".o_list_view .o_group_header + .o_data_row",
+            run: () => {},
         },
         {
             content: "Collapse them all again",
@@ -56,10 +82,12 @@ registry.category("web_tour.tours").add("steward_web_theme_tour", {
         },
         {
             trigger: ".o_list_view .o_group_header:not(:has(+ .o_data_row))",
+            run: () => {},
         },
         {
             content: "The sidebar shows the current app",
             trigger: ".st_sidebar .st_sidebar_app.active",
+            run: () => {},
         },
         {
             content: "Make the sidebar small",
@@ -68,6 +96,7 @@ registry.category("web_tour.tours").add("steward_web_theme_tour", {
         },
         {
             trigger: ".st_sidebar_small",
+            run: () => {},
         },
         {
             content: "Make it large again",
@@ -76,6 +105,7 @@ registry.category("web_tour.tours").add("steward_web_theme_tour", {
         },
         {
             trigger: ".st_sidebar_large",
+            run: () => {},
         },
         {
             content: "Open the home screen from the top bar",
@@ -84,6 +114,7 @@ registry.category("web_tour.tours").add("steward_web_theme_tour", {
         },
         {
             trigger: ".st_home_menu .st_home_search input",
+            run: () => {},
         },
         {
             content: "Close it again",
@@ -92,6 +123,7 @@ registry.category("web_tour.tours").add("steward_web_theme_tour", {
         },
         {
             trigger: "body:not(:has(.st_home_menu))",
+            run: () => {},
         },
         {
             content: "Open a pop-up: the user's preferences",
@@ -99,20 +131,21 @@ registry.category("web_tour.tours").add("steward_web_theme_tour", {
             run: "click",
         },
         {
-            trigger: ".dropdown-item[data-menu=preferences]",
+            trigger: ".dropdown-item:contains(Preferences)",
             run: "click",
         },
         {
             content: "Enlarge the pop-up",
-            trigger: ".modal .st_dialog_size",
+            trigger: ".st_dialog_size",
             run: "click",
         },
         {
             trigger: ".modal-dialog.st_dialog_full",
+            run: () => {},
         },
         {
             content: "Restore its size",
-            trigger: ".modal .st_dialog_size",
+            trigger: ".st_dialog_size",
             run: "click",
         },
         {
@@ -121,7 +154,16 @@ registry.category("web_tour.tours").add("steward_web_theme_tour", {
         },
         {
             content: "The screen preferences are there",
-            trigger: ".modal div[name=theme_sidebar]",
+            trigger: "div[name=theme_sidebar]",
+            run: () => {},
         },
-    ],
-});
+        {
+            content: "Close the pop-up without saving",
+            trigger: "button[name=preference_cancel]",
+            run: "click",
+        },
+        {
+            trigger: "body:not(:has(.modal))",
+            run: () => {},
+        },
+    ]);

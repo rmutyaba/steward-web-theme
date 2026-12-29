@@ -2,7 +2,7 @@
 <!-- Part of Steward ERP. See LICENSE file for full copyright and licensing details. -->
 <templates xml:space="preserve">
 
-    <t t-name="steward_web_theme.HomeMenu">
+    <t t-name="steward_web_theme.HomeMenu" owl="1">
         <div t-if="isOpen" class="st_home_menu" t-att-class="{ st_has_picture: theme.backgroundUrl }"
              t-att-style="backgroundStyle" role="dialog" aria-label="Home screen">
             <div class="st_home_shade"/>

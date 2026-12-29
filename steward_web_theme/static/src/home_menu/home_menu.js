@@ -1,9 +1,9 @@
+/** @odoo-module **/
 // Part of Steward ERP. See LICENSE file for full copyright and licensing details.
 import { Component, onMounted, onPatched, useExternalListener, useRef, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { fuzzyLookup } from "@web/core/utils/search";
-import { user } from "@web/core/user";
 
 const MAX_MENUS = 12;
 const SEARCH_DELAY = 250;
@@ -32,7 +32,7 @@ export class StewardHomeMenu extends Component {
         this.state = useState({ query: "", focus: 0, records: [], showApps: false });
         this.searchTimer = null;
         this.input = useRef("input");
-        this.company = user.activeCompany;
+        this.company = useService("company").currentCompany;
         useExternalListener(window, "keydown", this.onWindowKeydown, { capture: true });
         onMounted(() => this.focusInput());
         onPatched(() => this.focusInput());

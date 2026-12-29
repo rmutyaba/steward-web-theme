@@ -1,3 +1,4 @@
+/** @odoo-module **/
 // Part of Steward ERP. See LICENSE file for full copyright and licensing details.
 // Control panel extras: a refresh button, and expand or collapse every group of a grouped list.
 import { _t } from "@web/core/l10n/translation";
@@ -6,8 +7,15 @@ import { ControlPanel } from "@web/search/control_panel/control_panel";
 
 /** Open every folded group, level by level, loading each level in parallel. */
 export async function expandGroups(groups) {
+    // Odoo 16's group.toggle() goes through a keep-last queue, which would
+    // drop all but the last of several parallel loads; open and load directly.
     const folded = groups.filter((group) => group.isFolded);
-    await Promise.all(folded.map((group) => group.toggle()));
+    await Promise.all(
+        folded.map((group) => {
+            group.isFolded = false;
+            return group.load();
+        })
+    );
     const nested = groups.flatMap((group) => (group.list.isGrouped ? group.list.groups : []));
     if (nested.length) {
         await expandGroups(nested);
@@ -16,10 +24,12 @@ export async function expandGroups(groups) {
 
 /** Fold every open top-level group. */
 export async function collapseGroups(groups) {
-    await Promise.all(groups.filter((group) => !group.isFolded).map((group) => group.toggle()));
+    for (const group of groups) {
+        group.isFolded = true;
+    }
 }
 
-patch(ControlPanel.prototype, {
+patch(ControlPanel.prototype, "steward_web_theme.ControlPanel", {
     get stCanRefresh() {
         if (this.env.isSmall || this.env.config.viewSubType === "base_settings") {
             return false;

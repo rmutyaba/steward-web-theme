@@ -72,34 +72,44 @@ body.o_web_client {
 
 // = Buttons, links and selected items in the tenant colour
 // ----------------------------------------------------------------------------
-.btn-primary {
-    --btn-color: var(--st-on-primary);
-    --btn-bg: var(--st-primary);
-    --btn-border-color: var(--st-primary);
-    --btn-hover-color: var(--st-on-primary);
-    --btn-hover-bg: var(--st-primary-dark);
-    --btn-hover-border-color: var(--st-primary-dark);
-    --btn-active-color: var(--st-on-primary);
-    --btn-active-bg: var(--st-primary-dark);
-    --btn-active-border-color: var(--st-primary-dark);
-    --btn-disabled-color: var(--st-on-primary);
-    --btn-disabled-bg: var(--st-primary);
-    --btn-disabled-border-color: var(--st-primary);
+// Odoo 16 ships Bootstrap 5.1, whose buttons do not read --btn-* variables: set them directly.
+.btn-primary,
+.btn-primary:disabled,
+.btn-primary.disabled {
+    color: var(--st-on-primary);
+    background-color: var(--st-primary);
+    border-color: var(--st-primary);
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active,
+.show > .btn-primary.dropdown-toggle {
+    color: var(--st-on-primary);
+    background-color: var(--st-primary-dark);
+    border-color: var(--st-primary-dark);
 }
 .btn-outline-primary {
-    --btn-color: var(--st-primary);
-    --btn-border-color: var(--st-primary);
-    --btn-hover-color: var(--st-on-primary);
-    --btn-hover-bg: var(--st-primary);
-    --btn-hover-border-color: var(--st-primary);
-    --btn-active-color: var(--st-on-primary);
-    --btn-active-bg: var(--st-primary-dark);
-    --btn-active-border-color: var(--st-primary-dark);
+    color: var(--st-primary);
+    border-color: var(--st-primary);
+    &:hover, &:active, &.active {
+        color: var(--st-on-primary);
+        background-color: var(--st-primary);
+        border-color: var(--st-primary);
+    }
 }
 .btn-link {
-    --btn-color: var(--st-primary);
-    --btn-hover-color: var(--st-primary-dark);
-    --btn-active-color: var(--st-primary-dark);
+    color: var(--st-primary);
+    &:hover {
+        color: var(--st-primary-dark);
+    }
+}
+.o_content a:not(.btn):not(.dropdown-item):not(.nav-link),
+.modal-body a:not(.btn):not(.dropdown-item):not(.nav-link) {
+    color: var(--st-primary);
+    &:hover {
+        color: var(--st-primary-dark);
+    }
 }
 .form-check-input:checked {
     background-color: var(--st-primary);
@@ -126,8 +136,18 @@ body.o_web_client {
     color: var(--st-primary-dark);
 }
 .text-primary {
-    --color: rgba(var(--st-primary-rgb), var(--text-opacity, 1));
+    color: var(--st-primary) !important;
 }
 .bg-primary {
-    --background-color: rgba(var(--st-primary-rgb), var(--bg-opacity, 1));
+    background-color: var(--st-primary) !important;
+}
+
+// Settings: the list of apps on the left takes the brand colour, like the sidebar.
+.o_base_settings .o_setting_container .settings_tab {
+    --settings__tab-bg: var(--st-brand-dark);
+    --settings__tab-bg--active: rgba(255, 255, 255, 0.14);
+    --settings__tab-color: rgba(255, 255, 255, 0.85);
+    .selected {
+        box-shadow: inset 3px 0 0 var(--st-accent);
+    }
 }
