@@ -2,7 +2,7 @@
 <!-- Part of Steward ERP. See LICENSE file for full copyright and licensing details. -->
 <templates xml:space="preserve">
 
-    <t t-name="steward_web_theme.AppsSidebar">
+    <t t-name="steward_web_theme.AppsSidebar" owl="1">
         <nav t-if="visible" class="st_sidebar d-print-none" t-att-class="'st_sidebar_' + state.size"
              aria-label="Apps">
             <ul class="st_sidebar_apps list-unstyled m-0">

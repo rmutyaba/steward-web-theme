@@ -3,7 +3,7 @@
 <templates xml:space="preserve">
 
     <!-- The size button sits in the header itself, so it also shows on dialogs that bring their own header. -->
-    <t t-name="steward_web_theme.DialogSize">
+    <t t-name="steward_web_theme.DialogSize" owl="1">
         <button t-if="stCanEnlarge" type="button" tabindex="-1"
                 class="btn opacity-75 opacity-100-hover st_dialog_size"
                 t-att-title="stDialog.full ? 'Restore size' : 'Full screen'"
@@ -13,7 +13,7 @@
         </button>
     </t>
 
-    <t t-inherit="web.Dialog" t-inherit-mode="extension">
+    <t t-inherit="web.Dialog" t-inherit-mode="extension" owl="1">
         <xpath expr="//div[hasclass('modal-dialog')]" position="attributes">
             <attribute name="t-att-class">{ st_dialog_full: stDialog.full and stCanEnlarge }</attribute>
         </xpath>
@@ -22,11 +22,23 @@
         </xpath>
     </t>
 
-    <t t-inherit="web.ActionDialog" t-inherit-mode="extension">
+    <!-- Odoo 16 builds the action dialogs (web.ActionDialog and web.LegacyAdaptedActionDialog, primary copies of web.Dialog) before this
+         module's extension of web.Dialog is applied, so they are extended as well.
+         The guard keeps a single button whichever order the templates load in. -->
+    <t t-inherit="web.ActionDialog" t-inherit-mode="extension" owl="1">
         <xpath expr="//div[hasclass('modal-dialog')]" position="attributes">
             <attribute name="t-att-class">{ st_dialog_full: stDialog.full and stCanEnlarge }</attribute>
         </xpath>
-        <xpath expr="//header[hasclass('modal-header')]" position="inside">
+        <xpath expr="//header[hasclass('modal-header')][not(.//t[@t-call='steward_web_theme.DialogSize'])]" position="inside">
+            <t t-call="steward_web_theme.DialogSize"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="web.LegacyAdaptedActionDialog" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('modal-dialog')]" position="attributes">
+            <attribute name="t-att-class">{ st_dialog_full: stDialog.full and stCanEnlarge }</attribute>
+        </xpath>
+        <xpath expr="//header[hasclass('modal-header')][not(.//t[@t-call='steward_web_theme.DialogSize'])]" position="inside">
             <t t-call="steward_web_theme.DialogSize"/>
         </xpath>
     </t>

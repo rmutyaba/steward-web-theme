@@ -1,7 +1,7 @@
 # Part of Steward ERP. See LICENSE file for full copyright and licensing details.
 {
     "name": "Steward Theme",
-    "version": "19.0.1.1.0",
+    "version": "16.0.1.1.0",
     "summary": "Steward back-end theme: app home screen, apps sidebar, tenant colours and work-area preferences",
     "description": """
 The Steward back-end theme, shared by Steward ERP and Steward People.
@@ -9,7 +9,6 @@ The Steward back-end theme, shared by Steward ERP and Steward People.
 * Full-screen app home screen with search across apps and menus, and an optional background picture
 * Apps sidebar on the left, large, small or hidden per user
 * Tenant colours per company (brand, buttons and links, highlight), applied without rebuilding assets
-* Chatter beside or below the form, per user
 * Dialogs can be enlarged to full screen, or always open full screen per user
 * Refresh button and expand or collapse all groups in list and kanban views
 * Phone friendly
@@ -26,6 +25,9 @@ The Steward back-end theme, shared by Steward ERP and Steward People.
         "views/res_users_views.xml",
     ],
     "assets": {
+        "web._assets_primary_variables": [
+            ("prepend", "steward_web_theme/static/src/scss/primary_variables.scss"),
+        ],
         "web.assets_backend": [
             "steward_web_theme/static/src/scss/theme.scss",
             "steward_web_theme/static/src/core/**/*",
@@ -33,7 +35,6 @@ The Steward back-end theme, shared by Steward ERP and Steward People.
             "steward_web_theme/static/src/navbar/**/*",
             "steward_web_theme/static/src/sidebar/**/*",
             "steward_web_theme/static/src/webclient/**/*",
-            "steward_web_theme/static/src/chatter/**/*",
             "steward_web_theme/static/src/dialog/**/*",
             "steward_web_theme/static/src/control_panel/**/*",
         ],

@@ -2,7 +2,7 @@
 <!-- Part of Steward ERP. See LICENSE file for full copyright and licensing details. -->
 <templates xml:space="preserve">
 
-    <t t-inherit="web.WebClient" t-inherit-mode="extension">
+    <t t-inherit="web.WebClient" t-inherit-mode="extension" owl="1">
         <xpath expr="//ActionContainer" position="before">
             <t t-if="!state.fullscreen">
                 <StewardAppsSidebar/>

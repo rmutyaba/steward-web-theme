@@ -17,4 +17,11 @@ class IrHttp(models.AbstractModel):
         user = self.env.user
         if not user._is_internal():
             return None
-        return {"companies": user.sudo().company_ids._theme_info()}
+        settings = user.sudo().res_users_settings_id
+        return {
+            "companies": user.sudo().company_ids._theme_info(),
+            "settings": {
+                "sidebar": settings.theme_sidebar or "large",
+                "dialog": settings.theme_dialog or "normal",
+            },
+        }

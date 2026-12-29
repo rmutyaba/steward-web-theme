@@ -6,30 +6,41 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//block[@name='companies_setting_container']" position="after">
-                <block title="Theme" id="steward_theme_settings">
-                    <setting string="Colours" help="Colours of the current company. Users see them after reloading the page.">
-                        <div class="content-group mt-2">
-                            <div class="row mb-1">
-                                <label for="theme_brand_color" string="Brand" class="col-5 o_light_label"/>
-                                <field name="theme_brand_color" widget="color" class="col-auto"/>
+            <xpath expr="//div[@id='companies']" position="after">
+                <div id="steward_theme_settings">
+                    <h2>Theme</h2>
+                    <div class="row mt16 o_settings_container" name="steward_theme_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Colours</span>
+                                <div class="text-muted">Colours of the current company. Users see them after reloading the page.</div>
+                                <div class="content-group mt-2">
+                                    <div class="row mb-1">
+                                        <label for="theme_brand_color" string="Brand" class="col-5 o_light_label"/>
+                                        <field name="theme_brand_color" widget="color" class="col-auto"/>
+                                    </div>
+                                    <div class="row mb-1">
+                                        <label for="theme_primary_color" string="Buttons and Links" class="col-5 o_light_label"/>
+                                        <field name="theme_primary_color" widget="color" class="col-auto"/>
+                                    </div>
+                                    <div class="row mb-1">
+                                        <label for="theme_accent_color" string="Highlight" class="col-5 o_light_label"/>
+                                        <field name="theme_accent_color" widget="color" class="col-auto"/>
+                                    </div>
+                                    <button name="action_theme_reset_colours" type="object" string="Reset to Steward Colours"
+                                            class="btn-link ps-0" icon="fa-undo"/>
+                                </div>
                             </div>
-                            <div class="row mb-1">
-                                <label for="theme_primary_color" string="Buttons and links" class="col-5 o_light_label"/>
-                                <field name="theme_primary_color" widget="color" class="col-auto"/>
-                            </div>
-                            <div class="row mb-1">
-                                <label for="theme_accent_color" string="Highlight" class="col-5 o_light_label"/>
-                                <field name="theme_accent_color" widget="color" class="col-auto"/>
-                            </div>
-                            <button name="action_theme_reset_colours" type="object" string="Reset to Steward colours"
-                                    class="btn-link ps-0" icon="fa-undo"/>
                         </div>
-                    </setting>
-                    <setting string="Home screen picture" help="Shown behind the app icons on the home screen.">
-                        <field name="theme_home_background" widget="image" class="w-50 mt-2" options="{'size': [0, 120]}"/>
-                    </setting>
-                </block>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Home Screen Picture</span>
+                                <div class="text-muted">Shown behind the app icons on the home screen.</div>
+                                <field name="theme_home_background" widget="image" class="w-50 mt-2" options="{'size': [0, 120]}"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </xpath>
         </field>
     </record>

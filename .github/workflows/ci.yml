@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "16.0"]
   pull_request:
 
 jobs:
@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
       - run: pip install ruff && ruff check .
 
   test:
@@ -32,9 +32,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Fetch Odoo 19 Community
-        run: git clone --depth 1 --branch 19.0 https://github.com/odoo/odoo.git "$RUNNER_TEMP/odoo"
+          python-version: "3.11"
+      - name: Fetch Odoo 16 Community
+        run: git clone --depth 1 --branch 16.0 https://github.com/odoo/odoo.git "$RUNNER_TEMP/odoo"
       - name: Install system packages
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libldap2-dev libsasl2-dev libpq-dev
       - name: Install Python dependencies

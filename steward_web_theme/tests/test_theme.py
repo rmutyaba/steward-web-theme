@@ -6,6 +6,7 @@ from PIL import Image
 
 from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, TransactionCase, new_test_user, tagged
+from odoo.tools import config
 
 
 def _png():
@@ -72,30 +73,28 @@ class TestThemeSettings(TransactionCase):
 
     def test_user_preferences_defaults(self):
         self.assertEqual(
-            (self.user.theme_sidebar, self.user.theme_chatter, self.user.theme_dialog),
-            ("large", "auto", "normal"),
+            (self.user.theme_sidebar, self.user.theme_dialog),
+            ("large", "normal"),
         )
 
     def test_user_can_set_own_preferences_and_web_client_sees_them(self):
         me = self.user.with_user(self.user)
-        me.write({"theme_sidebar": "small", "theme_chatter": "bottom", "theme_dialog": "full"})
+        me.write({"theme_sidebar": "small", "theme_dialog": "full"})
         settings = self.env["res.users.settings"]._find_or_create_for_user(self.user)
-        self.assertEqual(
-            (settings.theme_sidebar, settings.theme_chatter, settings.theme_dialog), ("small", "bottom", "full")
-        )
-        # What the web client receives at start-up as user.settings.
-        formatted = settings._res_users_settings_format()
-        self.assertEqual(formatted["theme_sidebar"], "small")
-        self.assertEqual(formatted["theme_chatter"], "bottom")
-        self.assertEqual(formatted["theme_dialog"], "full")
+        self.assertEqual((settings.theme_sidebar, settings.theme_dialog), ("small", "full"))
+        # What the web client receives at start-up, in the session.
+        info = self.env["ir.http"].with_user(self.user)._steward_theme_info()["settings"]
+        self.assertEqual(info, {"sidebar": "small", "dialog": "full"})
         self.user.invalidate_recordset()
         self.assertEqual(self.user.theme_sidebar, "small")
 
     def test_web_client_setting_call_updates_user_fields(self):
-        settings = self.env["res.users.settings"].with_user(self.user)._find_or_create_for_user(self.user)
-        settings.with_user(self.user).set_res_users_settings({"theme_sidebar": "hidden"})
+        self.assertTrue(self.user.with_user(self.user).steward_theme_set("sidebar", "hidden"))
         self.user.invalidate_recordset()
         self.assertEqual(self.user.theme_sidebar, "hidden")
+        # Only known settings and values are accepted.
+        self.assertFalse(self.user.with_user(self.user).steward_theme_set("sidebar", "huge"))
+        self.assertFalse(self.user.with_user(self.user).steward_theme_set("login", "admin"))
 
     def test_preferences_save_reloads_the_page(self):
         action = self.user.with_user(self.user).preference_save()
@@ -107,11 +106,31 @@ class TestThemeSettings(TransactionCase):
             .with_user(self.user)
             .get_view(self.env.ref("base.view_users_form_simple_modif").id)["arch"]
         )
-        for fname in ("theme_sidebar", "theme_chatter", "theme_dialog"):
+        for fname in ("theme_sidebar", "theme_dialog"):
             self.assertIn(f'name="{fname}"', arch)
 
 
 @tagged("post_install", "-at_install")
 class TestThemeTour(HttpCase):
+    @classmethod
+    def start_browser(cls):
+        super().start_browser()
+        # Odoo 16's test browser clears storage with the origin "127.0.0.1", which
+        # Chrome 158 and later reject ("not a valid URL") after the tour has run.
+        # Give that one call a proper origin; everything else is unchanged.
+        browser = cls.browser
+        if browser is None or getattr(browser, "_steward_origin_fix", False):
+            return
+        request = browser._websocket_request
+
+        def websocket_request(method, *, params=None, **kw):
+            origin = (params or {}).get("origin")
+            if method == "Storage.clearDataForOrigin" and origin and "://" not in origin:
+                params = dict(params, origin=f"http://{origin}:{config['http_port']}")
+            return request(method, params=params, **kw)
+
+        browser._websocket_request = websocket_request
+        browser._steward_origin_fix = True
+
     def test_theme_tour(self):
-        self.start_tour("/odoo", "steward_web_theme_tour", login="admin")
+        self.start_tour("/web", "steward_web_theme_tour", login="admin")

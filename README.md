@@ -1,6 +1,6 @@
-# Steward Theme for Odoo 19 Community
+# Steward Theme for Odoo 16 Community
 
-A free, modern back-end theme for Odoo 19 Community, from RBM Enterprise Solutions Ltd. It is the
+A free, modern back-end theme for Odoo 16 Community (this is the `16.0` branch; Odoo 19 is on `main`), from RBM Enterprise Solutions Ltd. It is the
 theme of Steward ERP and Steward People, released on its own under LGPL-3 so anyone can use it.
 
 ![Home screen](docs/screenshots/home-screen.jpg)
@@ -20,7 +20,6 @@ theme of Steward ERP and Steward People, released on its own under LGPL-3 so any
 - **Apps sidebar.** Large, small or hidden, chosen by each user.
 - **Company colours.** Brand, buttons and links, and highlight colours per company, applied as CSS
   variables when the page loads, so changing them needs no asset rebuild.
-- **Messages beside or below the form**, per user.
 - **Full-screen pop-ups**, by button or always, per user.
 - **Refresh, expand all and collapse all** buttons in lists.
 - **Phone friendly.**
@@ -34,7 +33,7 @@ Details, the extension points and the field names are in
 1. Put this repository (or just the `steward_web_theme` folder) on your Odoo add-ons path:
 
    ```bash
-   git clone https://github.com/rmutyaba/steward-web-theme.git
+   git clone --branch 16.0 https://github.com/rmutyaba/steward-web-theme.git
    odoo-bin --addons-path=<odoo>/addons,<path>/steward-web-theme -d mydb -i steward_web_theme
    ```
 
@@ -48,6 +47,7 @@ client (`web_enterprise`), which has its own theme.
 | Branch | Odoo |
 |---|---|
 | `main` | 19.0 Community |
+| `16.0` | 16.0 Community |
 
 ## Tests
 
@@ -56,6 +56,9 @@ pip install websocket-client      # needed by the browser tour
 odoo-bin --addons-path=<odoo>/addons,. -d test -i steward_web_theme \
   --test-tags=/steward_web_theme --stop-after-init
 ```
+
+Odoo 16's test browser clears storage with an origin that Chrome 158 and later reject; the theme's
+tour test gives that one call a proper origin, so the run ends cleanly.
 
 The model tests and a browser tour (home screen, search, sidebar, refresh, expand and collapse,
 dialogs) run on every push and pull request. CI fails if the tour is skipped, so a missing Chrome or

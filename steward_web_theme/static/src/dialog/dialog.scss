@@ -18,6 +18,11 @@
 .modal-header {
     .st_dialog_size {
         order: 1;
+        margin-left: auto;
+    }
+    // The size button takes the free space, so the close button sits right beside it.
+    &:has(.st_dialog_size) .btn-close {
+        margin-left: .25rem;
     }
     .btn-close {
         order: 2;

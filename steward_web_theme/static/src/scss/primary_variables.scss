@@ -1,0 +1,9 @@
+// Part of Steward ERP. See LICENSE file for full copyright and licensing details.
+// Odoo 16 compiles its brand colours into the stylesheet. Setting them to the Steward
+// palette brands every screen (status bars, links, tabs, chatter buttons); the
+// company colours chosen in Settings still apply on top through CSS variables.
+$o-community-color: #282B90;
+$o-brand-odoo: #282B90;
+$o-brand-primary: #156EC4;
+$o-action: #156EC4;
+$o-navbar-background: #282B90;

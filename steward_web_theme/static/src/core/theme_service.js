@@ -1,13 +1,20 @@
+/** @odoo-module **/
 // Part of Steward ERP. See LICENSE file for full copyright and licensing details.
+// Odoo 16 edition: the user's company, screen settings and the address come from Odoo 16's
+// session and services, as Odoo 16 has no user module and no user settings service.
 import { reactive } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { router } from "@web/core/browser/router";
-import { user } from "@web/core/user";
 import { session } from "@web/session";
-import {
-    computeAppsAndMenuItems,
-    reorderApps,
-} from "@web/webclient/menus/menu_helpers";
+import { computeAppsAndMenuItems } from "@web/webclient/menus/menu_helpers";
+
+/** An app icon as an image address: Odoo 16 sends the picture without its data: prefix. */
+export function iconSource(data) {
+    if (!data || data.startsWith("data:") || data.startsWith("/")) {
+        return data;
+    }
+    const type = data.startsWith("P") ? "svg+xml" : "png";
+    return `data:image/${type};base64,${data.replace(/\s/g, "")}`;
+}
 
 export const DEFAULT_COLOURS = { brand: "#282B90", primary: "#156EC4", accent: "#00A8E1" };
 
@@ -71,10 +78,11 @@ export function applyColours(colours, root = document.documentElement) {
 }
 
 export const themeService = {
-    dependencies: ["menu"],
-    start(env, { menu }) {
+    dependencies: ["menu", "router", "orm", "company"],
+    start(env, { menu, router, orm, company: companyService }) {
         const companies = session.steward_theme?.companies || {};
-        const companyId = user.activeCompany?.id;
+        const settings = reactive({ sidebar: "large", dialog: "normal", ...(session.steward_theme?.settings || {}) });
+        const companyId = companyService.currentCompany?.id;
         const company = companies[companyId] || Object.values(companies)[0] || DEFAULT_COLOURS;
         applyColours(company);
         document.body.classList.add("st_theme");
@@ -82,7 +90,8 @@ export const themeService = {
         const state = reactive({ homeMenuOpen: false });
 
         // Opening the bare web client address shows the home screen, like a desktop.
-        let firstScreen = !router.current.action && !router.current.model && !router.current.actionStack?.length;
+        const hash = router.current.hash || {};
+        let firstScreen = !hash.action && !hash.model && !hash.menu_id;
         env.bus.addEventListener("ACTION_MANAGER:UI-UPDATED", () => {
             state.homeMenuOpen = firstScreen;
             firstScreen = false;
@@ -98,23 +107,22 @@ export const themeService = {
                 return `/web/image/res.company/${companyId}/theme_home_background?unique=${company.unique}`;
             },
             get settings() {
-                return {
-                    sidebar: user.settings?.theme_sidebar || "large",
-                    chatter: user.settings?.theme_chatter || "auto",
-                    dialog: user.settings?.theme_dialog || "normal",
-                };
+                return settings;
             },
             async setSetting(key, value) {
-                user.updateUserSettings(`theme_${key}`, value);
-                await user.setUserSettings(`theme_${key}`, value);
+                settings[key] = value;
+                await orm.call("res.users", "steward_theme_set", [[session.uid || session.user_id], key, value]);
                 env.bus.trigger("STEWARD_THEME:SETTINGS");
             },
             /** Apps (in the user's order) and every menu that opens a screen, for the home screen. */
             getAppsAndMenus() {
                 const { apps, menuItems } = computeAppsAndMenuItems(menu.getMenuAsTree("root"));
-                const order = JSON.parse(user.settings?.homemenu_config || "null");
-                if (order) {
-                    reorderApps(apps, order);
+                for (const item of [...apps, ...menuItems]) {
+                    item.href = `#menu_id=${item.menuID || item.id}${item.actionID ? "&action=" + item.actionID : ""}`;
+                }
+                for (const app of apps) {
+                    app.webIconData = iconSource(app.webIconData?.startsWith("/web_enterprise/")
+                        ? "/base/static/description/icon.png" : app.webIconData);
                 }
                 return { apps, menuItems };
             },
