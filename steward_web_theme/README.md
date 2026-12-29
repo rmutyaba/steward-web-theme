@@ -1,6 +1,6 @@
 # Steward Theme
 
-A free, modern back-end theme for Odoo 19 Community, from RBM Enterprise Solutions Ltd. It is the
+A free, modern back-end theme for Odoo 18 Community, from RBM Enterprise Solutions Ltd. It is the
 theme of Steward ERP and Steward People, released on its own under LGPL-3 so anyone can use it.
 
 ## What it does
@@ -13,7 +13,9 @@ theme of Steward ERP and Steward People, released on its own under LGPL-3 so any
 - **Company colours.** Brand, button/link and highlight colours, plus a home screen picture, per
   company in Settings. They are applied as CSS variables when the page loads, so changing them
   needs no asset rebuild and each company in a multi-company database keeps its own look. Text on
-  the brand colour switches between white and dark automatically for contrast.
+  the brand colour switches between white and dark automatically for contrast. On Odoo 18 the
+  Steward palette is also compiled into the stylesheet, so record links, status bars and tabs
+  are blue from the start.
 - **Messages position.** Per user: automatic, beside the form (from laptop widths) or below it.
 - **Pop-ups.** A button in every dialog enlarges it to full screen and back; users can choose to
   open every dialog full screen.

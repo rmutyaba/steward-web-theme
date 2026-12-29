@@ -1,6 +1,6 @@
-# Steward Theme for Odoo 19 Community
+# Steward Theme for Odoo 18 Community
 
-A free, modern back-end theme for Odoo 19 Community, from RBM Enterprise Solutions Ltd. It is the
+A free, modern back-end theme for Odoo 18 Community (this is the `18.0` branch; Odoo 19 is on `main`, Odoo 16 on `16.0`), from RBM Enterprise Solutions Ltd. It is the
 theme of Steward ERP and Steward People, released on its own under LGPL-3 so anyone can use it.
 
 ![Home screen](docs/screenshots/home-screen.jpg)
@@ -34,7 +34,7 @@ Details, the extension points and the field names are in
 1. Put this repository (or just the `steward_web_theme` folder) on your Odoo add-ons path:
 
    ```bash
-   git clone https://github.com/rmutyaba/steward-web-theme.git
+   git clone --branch 18.0 https://github.com/rmutyaba/steward-web-theme.git
    odoo-bin --addons-path=<odoo>/addons,<path>/steward-web-theme -d mydb -i steward_web_theme
    ```
 
@@ -48,6 +48,8 @@ client (`web_enterprise`), which has its own theme.
 | Branch | Odoo |
 |---|---|
 | `main` | 19.0 Community |
+| `18.0` | 18.0 Community |
+| `16.0` | 16.0 Community |
 
 ## Tests
 
