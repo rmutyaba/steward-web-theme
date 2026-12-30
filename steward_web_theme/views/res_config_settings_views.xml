@@ -15,18 +15,18 @@
                                 <field name="theme_brand_color" widget="color" class="col-auto"/>
                             </div>
                             <div class="row mb-1">
-                                <label for="theme_primary_color" string="Buttons and links" class="col-5 o_light_label"/>
+                                <label for="theme_primary_color" string="Buttons and Links" class="col-5 o_light_label"/>
                                 <field name="theme_primary_color" widget="color" class="col-auto"/>
                             </div>
                             <div class="row mb-1">
                                 <label for="theme_accent_color" string="Highlight" class="col-5 o_light_label"/>
                                 <field name="theme_accent_color" widget="color" class="col-auto"/>
                             </div>
-                            <button name="action_theme_reset_colours" type="object" string="Reset to Steward colours"
+                            <button name="action_theme_reset_colours" type="object" string="Reset to Steward Colours"
                                     class="btn-link ps-0" icon="fa-undo"/>
                         </div>
                     </setting>
-                    <setting string="Home screen picture" help="Shown behind the app icons on the home screen.">
+                    <setting string="Home Screen Picture" help="Shown behind the app icons on the home screen.">
                         <field name="theme_home_background" widget="image" class="w-50 mt-2" options="{'size': [0, 120]}"/>
                     </setting>
                 </block>

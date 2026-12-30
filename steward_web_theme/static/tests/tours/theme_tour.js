@@ -99,7 +99,7 @@ registry.category("web_tour.tours").add("steward_web_theme_tour", {
             run: "click",
         },
         {
-            trigger: ".dropdown-item[data-menu=preferences]",
+            trigger: ".dropdown-item[data-menu=settings]",
             run: "click",
         },
         {

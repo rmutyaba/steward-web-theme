@@ -32,10 +32,12 @@
         <field name="model">res.users</field>
         <field name="inherit_id" ref="base.view_users_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//group[@name='other_preferences']" position="inside">
-                <field name="theme_sidebar"/>
-                <field name="theme_chatter"/>
-                <field name="theme_dialog"/>
+            <xpath expr="//page[@name='preferences']/group[1]" position="inside">
+                <group string="Screen" name="steward_theme">
+                    <field name="theme_sidebar"/>
+                    <field name="theme_chatter"/>
+                    <field name="theme_dialog"/>
+                </group>
             </xpath>
         </field>
     </record>

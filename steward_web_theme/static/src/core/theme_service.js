@@ -105,7 +105,7 @@ export const themeService = {
                 };
             },
             async setSetting(key, value) {
-                user.updateUserSettings(`theme_${key}`, value);
+                // Odoo 18 stores the new value once the server has saved it.
                 await user.setUserSettings(`theme_${key}`, value);
                 env.bus.trigger("STEWARD_THEME:SETTINGS");
             },
